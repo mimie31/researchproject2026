@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silo Climate & Spoilage Derivative Simulator</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        .latex-font { font-family: 'Cambria Math', 'Times New Roman', serif; }
+        /* Clean light scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen">
+
+    <header class="bg-white border-b border-slate-200 py-5 px-6 md:px-12 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm">
+        <div>
+            <h1 class="text-xl md:text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+                Silo Climate & Spoilage Derivative Simulator
+            </h1>
+            <p class="text-emerald-700 text-xs md:text-sm mt-0.5 font-medium">
+                Analyzing Cumulative Post-Harvest Losses $f(x)$ and Spoilage Rate Derivatives $f'(x)$ in Malaysian Buffer Stocks
+            </p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-md text-xs font-semibold text-emerald-700 tracking-wider uppercase">
+            Major: SFM (Food Security)
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 mb-4 border-b border-slate-100 pb-2">
+                    <span class="text-emerald-600">📖</span> The Bioscience Scenario
+                </h2>
+                <div class="text-slate-600 text-sm leading-relaxed space-y-3">
+                    <p>
+                        In tropical food reserve management (e.g., standard National Paddy Silo Complexes operated by BERNAS), post-harvest loss stabilization is non-linear and correlates deeply with environmental conditions. When inner Relative Humidity (RH %) rises, fungal germination and micro-climate structural heating propagate exponentially.
+                    </p>
+                    <p>
+                        Understanding the instantaneous rate of change—the <strong class="text-emerald-700 font-semibold">First Derivative $f'(x)$</strong>—is critical. The derivative maps the exact speed of grain degradation (<span class="text-emerald-700 font-semibold">kg lost/day</span>) per single unit change in humidity. 
+                    </p>
+                    <p>
+                        In food security logistics, identifying the tipping point where the spoilage rate shifts from a baseline state to an aggressive, accelerated climb is vital. Activating climate mitigation systems (aeration/dehumidification) past this threshold preserves national self-sufficiency margins and prevents massive economic inventory devaluations.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm flex-1">
+                <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 mb-4 border-b border-slate-100 pb-2">
+                    <span class="text-emerald-600">🧮</span> Mathematical Spoilage Model
+                </h2>
+                
+                <div class="space-y-4 text-sm">
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">5">
+                        <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-2.5 py-1 rounded-sm border border-indigo-200">CALCULUS HUD</span>
+                        <h3 class="text-sm font-bold text-slate-900 tracking-wider uppercase">Dynamic Derivative Evaluator</h3>
+                    </div>
+                    <div class="text-xs font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-md font-semibold" id="mathStringHud">
+                        f'(65%) = 1.34 kg/day/%
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <span class="text-[11px] font-bold tracking-wider text-slate-400 uppercase block mb-1">Relative Humidity (x)</span>
+                        <div class="text-xl font-extrabold text-amber-600 font-mono" id="hudX">65.0% RH</div>
+                        <p class="text-[11px] text-slate-400 mt-1">Silo interior vapor matrix</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <span class="text-[11px] font-bold tracking-wider text-slate-400 uppercase block mb-1">Daily Mass Spoilage f(x)</span>
+                        <div class="text-xl font-extrabold text-slate-900 font-mono" id="hudY">18.52 kg</div>
+                        <p class="text-[11px] text-slate-400 mt-1">Total grain failure/day</p>
+                    </div>
+                    <div class="bg-emerald-50/60 p-4 rounded-lg border border-emerald-100">
+                        <span class="text-[11px] font-bold tracking-wider text-emerald-700 uppercase block mb-1">Loss Rate Speed f'(x)</span>
+                        <div class="text-xl font-extrabold text-emerald-700 font-mono" id="hudDf">1.340 kg/day/%</div>
+                        <p class="text-[11px] text-emerald-600 mt-1">Instantaneous marginal leap</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-slate-100 p-4 rounded-lg shadow-inner">
+                    <span class="text-[10px] font-bold text-amber-400 tracking-widest uppercase block mb-1.5">🌾 Food Security Insight & Operational Action</span>
+                    <p class="text-sm text-slate-300 leading-relaxed" id="hudInsight">
+                        The current humidity is approaching warning parameters. Spoilage development velocity is compounding actively.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section class="max-w-7xl mx-auto px-4 md:px-8 mt-4 mb-12">
+        <div class="bg-white border border-slate-200 p-6 md:p-8 rounded-xl shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 tracking-wide mb-6">Deep-Dive: How Calculus Solves Grain Depot Economics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-600">
+                <div>
+                    <h3 class="text-slate-900 font-semibold flex items-center gap-2 mb-2">
+                        <span class="text-emerald-600 font-mono font-bold">1</span> The Biological Inflexion
+                    </h3>
+                    <p class="leading-relaxed text-xs text-slate-500">
+                        In storage engineering, the acceleration point occurs when the second derivative is positive $f''(x) > 0$. Beyond equilibrium bounds, small variations in ambient atmospheric relative humidity cause biological activity within grains to multiply rapidly, leading to rapid decay.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-slate-900 font-semibold flex items-center gap-2 mb-2">
+                        <span class="text-emerald-600 font-mono font-bold">2</span> The Micro-climate Variable
+                    </h3>
+                    <p class="leading-relaxed text-xs text-slate-500">In tropical environments where ambient temperature consistently hovers around 30°C, high moisture causes cellular respiration to spike. Tracking these values allows software controls to dynamically modulate heavy industrial extractor fans to reduce risks early.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-slate-900 font-semibold flex items-center gap-2 mb-2">
+                        <span class="text-emerald-600 font-mono font-bold">3</span> Protecting National Reserves
+                    </h3>
+                    <p class="leading-relaxed text-xs text-slate-500">
+                        By applying real-time derivative equations to sensor data, facilities managers can implement predictive maintenance profiles. This systematically mitigates supply chain shrinking across depots, preserving national self-sufficiency levels.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-500">
+                <div class="flex items-start gap-2">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <div>
+                        <span class="text-slate-900 block font-medium">MARDI (Malaysian Agricultural Research and Development Institute):</span>
+                        Post-harvest moisture research models and grain storage loss tracking. <a href="https://www.mardi.gov.my" target="_blank" class="text-emerald-700 hover:underline block font-mono mt-0.5">mardi.gov.my - Storage Technology Portfolio</a>
+                    </div>
+                </div>
+                <div class="flex items-start gap-2">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <div>
+                        <span class="text-slate-900 block font-medium">Ministry of Agriculture and Food Security (KPKM) Malaysia:</span>
+                        National Agrofood Policy data metrics on food strategic buffers. <a href="https://www.kpkm.gov.my" target="_blank" class="text-emerald-700 hover:underline block font-mono mt-0.5">kpkm.gov.my - Strategy & Food Sufficiency Records</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center text-slate-400 text-xs py-6 border-t border-slate-200">
+        <p>© 2026 Grain Depot Derivative Simulator • Prepared for SFM Faculty Undergraduates</p>
+    </footer>
+
+    <script>
+        // Mathematical constants simulating standard post-harvest biology conditions
+        const M_max = 50;         // Compartment silo structural unit scale in Tons
+        const alpha = 0.00008;    // Exponential breakdown factor for tropical moisture
+        const gamma = 0.025;      // Baseline respiration evaporation variable factor
+
+        // Exact algebraic representations matching formulas above
+        const modelFx = (x) => M_max * (alpha * Math.pow((x - 50), 3) + gamma * (x - 50));
+        const modelDfx = (x) => M_max * (3 * alpha * Math.pow((x - 50), 2) + gamma);
+
+        // Core visual component logic implementation 
+        const slider = document.getElementById('humiditySlider');
+        const displayVal = document.getElementById('sliderDisplayVal');
+        
+        let chartInstance = null;
+
+        // Populate baseline chart dataset loops across range boundary limits
+        const labelsArray = [];
+        const fxDataset = [];
+        const dfxDataset = [];
+
+        for (let r = 50; r <= 85; r += 1) {
+            labelsArray.push(r);
+            fxDataset.push(modelFx(r));
+            dfxDataset.push(modelDfx(r));
+        }
+
+        // Initialize active Chart frame instance with Light Theme configurations
+        function buildChart() {
+            const ctx = document.getElementById('spoilageChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labelsArray,datasets: [
+                        {
+                            label: 'Daily Spoilage Loss f(x) (kg)',
+                            data: fxDataset,
+                            borderColor: '#4f46e5', // Indigo
+                            borderWidth: 2.5,
+                            pointRadius: 0,
+                            pointHoverRadius: 0,
+                            fill: false,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: "Loss Velocity f'(x) (kg/day/%)",
+                            data: dfxDataset,
+                            borderColor: '#10b981', // Emerald
+                            borderWidth: 2.5,
+                            pointRadius: 0,
+                            pointHoverRadius: 0,
+                            fill: false,
+                            borderDash: [4, 4],
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            min: 50,
+                            max: 85,
+                            title: { display: true, text: 'Silo Interior Relative Humidity (% RH)', color: '#64748b', font: { weight: '600' } },
+                            grid: { color: '#e2e8f0' },
+                            ticks: { color: '#64748b' }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { display: true, text: 'Total Cumulative Spoilage Loss (kg)', color: '#64748b', font: { weight: '600' } },
+                            grid: { color: '#e2e8f0' },
+                            ticks: { color: '#64748b' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { display: true, text: "Instantaneous Velocity f'(x) (kg/day/%)", color: '#64748b', font: { weight: '600' } },
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#64748b' }
+                        }
+                    },
+                    plugins: { legend: { display: false } },
+                    onClick: (e) => {
+                        const canvasPosition = Chart.helpers.getRelativePosition(e, chartInstance);
+                        const dataX = chartInstance.scales.x.getValueForPixel(canvasPosition.x);
+                        if (dataX >= 50 && dataX <= 85) {
+                            const roundedVal = Math.round(dataX);
+                            slider.value = roundedVal;
+                            updateEvaluationHUD(roundedVal);
+                        }
+                    }
+                }
+            });
+        }
+
+        // Live HUD processor updating interface parameters and dynamic insight texts
+        function updateEvaluationHUD(x) {
+            displayVal.innerText = ${x}% RH;
+            
+            const y = modelFx(x);
+            const df = modelDfx(x);
+
+            document.getElementById('hudX').innerText = ${x}.0% RH;
+            document.getElementById('hudY').innerText = ${y.toFixed(2)} kg/day;
+            document.getElementById('hudDf').innerText = ${df.toFixed(3)} kg/day/%;
+            document.getElementById('mathStringHud').innerText = f'(${x}%) = ${df.toFixed(3)} kg/day/%;
+
+            // Operational Threshold Logic matching professional risk tiers
+            let insight = "";
+            if (x < 62) {
+                insight = 🟢 **SAFE STORAGE EQUILIBRIUM:** The derivative value is exceptionally low ($f'(x) = ${df.toFixed(3)}$).At this point, minor changes in humidity do not trigger substantial biological activity. The storage ecosystem remains stable under current ventilation profiles.;
+            } else if (x <= 72) {
+                insight = 🟡 **WARNING - MOISTURE INTRUSION DETECTED:** The derivative has climbed to **${df.toFixed(3)} kg/day/%**. Every additional $1\%$ of relative humidity added to the environment expands storage shrinkage by **${df.toFixed(2)} kg daily**. Exhaust fans should be brought online immediately to prevent mold formation.;
+            } else {
+                insight = 🔴 **CRITICAL SPOILAGE EMERGENCY:** Immediate action required! The derivative value has reached **${df.toFixed(3)} kg/day/%**. Spoilage velocities are high due to exponential fungal proliferation. Activate automated grain turning and emergency desiccant gas purging to safeguard stock integrity.;
+            }
+
+            document.getElementById('hudInsight').innerHTML = insight;
+        }
+
+        // Event listener hooks to handle interactive input changes
+        slider.addEventListener('input', (e) => {
+            updateEvaluationHUD(parseInt(e.target.value));
+        });
+
+        // App life-cycle startup operations trigger
+        window.addEventListener('DOMContentLoaded', () => {
+            buildChart();
+            updateEvaluationHUD(65); // Default start state
+        });
+    </script>
+</body>
+</html>
